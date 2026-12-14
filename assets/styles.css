@@ -2094,6 +2094,41 @@ nav a {
     }
 }
 
+/* トップのヒーロー：背景だけをルーペ → ライトと切り替える（文字・h1は固定）。
+   ライトの画像は上に重ねたリンクで、表示中だけクリックでライトのページへ。 */
+.hero-slide-light{
+    position:absolute; inset:0; display:block;
+    opacity:0; visibility:hidden;
+    animation:heroSlideLight 14s ease-in-out 4s infinite;
+    background:
+        linear-gradient(to right, #050508 0%, rgba(5,5,8,0.6) 40%, rgba(5,5,8,0.15) 80%, transparent 100%),
+        url("/assets/hero_light.webp?v=20261214") center / cover no-repeat;
+}
+@keyframes heroSlideLight{
+    0%,43%{ opacity:0; visibility:hidden; }
+    44%{ visibility:visible; }
+    50%,93%{ opacity:1; visibility:visible; }
+    100%{ opacity:0; visibility:visible; }
+}
+.section-dark .hero-slide-light .hero-slide-cap{
+    position:absolute; right:5%; bottom:7%;
+    color:#1a1a22; text-align:right; line-height:1.6;
+    font-size:.72rem; letter-spacing:.22em; font-weight:700;
+}
+.hero-slide-cap small{ display:block; font-size:.78rem; letter-spacing:.08em; font-weight:400; color:#55556a; }
+@media (max-width: 850px){
+    .hero-slide-light{
+        background:
+            linear-gradient(to top, #050508 0%, rgba(5,5,8,0.55) 12%, transparent 30%),
+            url("/assets/hero_light_mobile.webp?v=20261214b") center 38% / cover no-repeat,
+            #050508;
+    }
+    .section-dark .hero-slide-light .hero-slide-cap{ right:auto; left:0; width:100%; text-align:center; bottom:16%; }
+}
+@media (prefers-reduced-motion: reduce){
+    .hero-slide-light{ animation:none; }
+}
+
 /* =========================================
    EARLY ACCESS 30 （ティーザー & 専用ページ）
    サイト基調（白×紫アクセント）に統一
